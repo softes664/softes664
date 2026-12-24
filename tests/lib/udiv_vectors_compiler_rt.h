@@ -1,0 +1,166 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+ *
+ * Test data of the host test tests/lib/test_udiv.c: the edge-case vectors (a, b, a / b) of the
+ * unsigned 32-bit division test of LLVM compiler-rt, copied unchanged (132 rows, no row with
+ * b == 0). Only the vectors are copied: no code of the upstream file.
+ *
+ * Source file:  compiler-rt/test/builtins/Unit/udivsi3_test.c (array tests[][4])
+ * Repository:   https://github.com/llvm/llvm-project
+ * Commit:       39ee115195645d9d4c80852250cea98ef61acc56 (2026-09-17, last commit of the file on
+ *               main when copied, 2026-11-29)
+ *
+ * Upstream copyright and licence notice: the source file carries no notice of its own; it is part
+ * of the LLVM Project, whose licence file (compiler-rt/LICENSE.TXT at that commit) states:
+ * "The LLVM Project is under the Apache License v2.0 with LLVM Exceptions". See
+ * https://llvm.org/LICENSE.txt. The text of the LLVM Exceptions is in
+ * tests/lib/LICENSE-LLVM-exception.txt, the Apache License v2.0 in LICENSE. libgcc tests (GPL)
+ * are not used.
+ */
+#ifndef TESTS_LIB_UDIV_VECTORS_COMPILER_RT_H
+#define TESTS_LIB_UDIV_VECTORS_COMPILER_RT_H
+
+#include <stdint.h>
+
+/* Rows copied (checked by the test against the size of the array, so a lost row fails). */
+#define UDIV_CRT_ROWS_COPIED 132u
+
+/* { a, b, expected a / b }; no dimension: a lost initializer row shortens the array. */
+static const uint32_t udiv_crt_vectors[][3] = {
+    { 0x00000000u, 0x00000001u, 0x00000000u },
+    { 0x00000000u, 0x00000002u, 0x00000000u },
+    { 0x00000000u, 0x00000003u, 0x00000000u },
+    { 0x00000000u, 0x00000010u, 0x00000000u },
+    { 0x00000000u, 0x078644FAu, 0x00000000u },
+    { 0x00000000u, 0x0747AE14u, 0x00000000u },
+    { 0x00000000u, 0x7FFFFFFFu, 0x00000000u },
+    { 0x00000000u, 0x80000000u, 0x00000000u },
+    { 0x00000000u, 0xFFFFFFFDu, 0x00000000u },
+    { 0x00000000u, 0xFFFFFFFEu, 0x00000000u },
+    { 0x00000000u, 0xFFFFFFFFu, 0x00000000u },
+    { 0x00000001u, 0x00000001u, 0x00000001u },
+    { 0x00000001u, 0x00000002u, 0x00000000u },
+    { 0x00000001u, 0x00000003u, 0x00000000u },
+    { 0x00000001u, 0x00000010u, 0x00000000u },
+    { 0x00000001u, 0x078644FAu, 0x00000000u },
+    { 0x00000001u, 0x0747AE14u, 0x00000000u },
+    { 0x00000001u, 0x7FFFFFFFu, 0x00000000u },
+    { 0x00000001u, 0x80000000u, 0x00000000u },
+    { 0x00000001u, 0xFFFFFFFDu, 0x00000000u },
+    { 0x00000001u, 0xFFFFFFFEu, 0x00000000u },
+    { 0x00000001u, 0xFFFFFFFFu, 0x00000000u },
+    { 0x00000002u, 0x00000001u, 0x00000002u },
+    { 0x00000002u, 0x00000002u, 0x00000001u },
+    { 0x00000002u, 0x00000003u, 0x00000000u },
+    { 0x00000002u, 0x00000010u, 0x00000000u },
+    { 0x00000002u, 0x078644FAu, 0x00000000u },
+    { 0x00000002u, 0x0747AE14u, 0x00000000u },
+    { 0x00000002u, 0x7FFFFFFFu, 0x00000000u },
+    { 0x00000002u, 0x80000000u, 0x00000000u },
+    { 0x00000002u, 0xFFFFFFFDu, 0x00000000u },
+    { 0x00000002u, 0xFFFFFFFEu, 0x00000000u },
+    { 0x00000002u, 0xFFFFFFFFu, 0x00000000u },
+    { 0x00000003u, 0x00000001u, 0x00000003u },
+    { 0x00000003u, 0x00000002u, 0x00000001u },
+    { 0x00000003u, 0x00000003u, 0x00000001u },
+    { 0x00000003u, 0x00000010u, 0x00000000u },
+    { 0x00000003u, 0x078644FAu, 0x00000000u },
+    { 0x00000003u, 0x0747AE14u, 0x00000000u },
+    { 0x00000003u, 0x7FFFFFFFu, 0x00000000u },
+    { 0x00000003u, 0x80000000u, 0x00000000u },
+    { 0x00000003u, 0xFFFFFFFDu, 0x00000000u },
+    { 0x00000003u, 0xFFFFFFFEu, 0x00000000u },
+    { 0x00000003u, 0xFFFFFFFFu, 0x00000000u },
+    { 0x00000010u, 0x00000001u, 0x00000010u },
+    { 0x00000010u, 0x00000002u, 0x00000008u },
+    { 0x00000010u, 0x00000003u, 0x00000005u },
+    { 0x00000010u, 0x00000010u, 0x00000001u },
+    { 0x00000010u, 0x078644FAu, 0x00000000u },
+    { 0x00000010u, 0x0747AE14u, 0x00000000u },
+    { 0x00000010u, 0x7FFFFFFFu, 0x00000000u },
+    { 0x00000010u, 0x80000000u, 0x00000000u },
+    { 0x00000010u, 0xFFFFFFFDu, 0x00000000u },
+    { 0x00000010u, 0xFFFFFFFEu, 0x00000000u },
+    { 0x00000010u, 0xFFFFFFFFu, 0x00000000u },
+    { 0x078644FAu, 0x00000001u, 0x078644FAu },
+    { 0x078644FAu, 0x00000002u, 0x03C3227Du },
+    { 0x078644FAu, 0x00000003u, 0x028216FEu },
+    { 0x078644FAu, 0x00000010u, 0x0078644Fu },
+    { 0x078644FAu, 0x078644FAu, 0x00000001u },
+    { 0x078644FAu, 0x0747AE14u, 0x00000001u },
+    { 0x078644FAu, 0x7FFFFFFFu, 0x00000000u },
+    { 0x078644FAu, 0x80000000u, 0x00000000u },
+    { 0x078644FAu, 0xFFFFFFFDu, 0x00000000u },
+    { 0x078644FAu, 0xFFFFFFFEu, 0x00000000u },
+    { 0x078644FAu, 0xFFFFFFFFu, 0x00000000u },
+    { 0x0747AE14u, 0x00000001u, 0x0747AE14u },
+    { 0x0747AE14u, 0x00000002u, 0x03A3D70Au },
+    { 0x0747AE14u, 0x00000003u, 0x026D3A06u },
+    { 0x0747AE14u, 0x00000010u, 0x00747AE1u },
+    { 0x0747AE14u, 0x078644FAu, 0x00000000u },
+    { 0x0747AE14u, 0x0747AE14u, 0x00000001u },
+    { 0x0747AE14u, 0x7FFFFFFFu, 0x00000000u },
+    { 0x0747AE14u, 0x80000000u, 0x00000000u },
+    { 0x0747AE14u, 0xFFFFFFFDu, 0x00000000u },
+    { 0x0747AE14u, 0xFFFFFFFEu, 0x00000000u },
+    { 0x0747AE14u, 0xFFFFFFFFu, 0x00000000u },
+    { 0x7FFFFFFFu, 0x00000001u, 0x7FFFFFFFu },
+    { 0x7FFFFFFFu, 0x00000002u, 0x3FFFFFFFu },
+    { 0x7FFFFFFFu, 0x00000003u, 0x2AAAAAAAu },
+    { 0x7FFFFFFFu, 0x00000010u, 0x07FFFFFFu },
+    { 0x7FFFFFFFu, 0x078644FAu, 0x00000011u },
+    { 0x7FFFFFFFu, 0x0747AE14u, 0x00000011u },
+    { 0x7FFFFFFFu, 0x7FFFFFFFu, 0x00000001u },
+    { 0x7FFFFFFFu, 0x80000000u, 0x00000000u },
+    { 0x7FFFFFFFu, 0xFFFFFFFDu, 0x00000000u },
+    { 0x7FFFFFFFu, 0xFFFFFFFEu, 0x00000000u },
+    { 0x7FFFFFFFu, 0xFFFFFFFFu, 0x00000000u },
+    { 0x80000000u, 0x00000001u, 0x80000000u },
+    { 0x80000000u, 0x00000002u, 0x40000000u },
+    { 0x80000000u, 0x00000003u, 0x2AAAAAAAu },
+    { 0x80000000u, 0x00000010u, 0x08000000u },
+    { 0x80000000u, 0x078644FAu, 0x00000011u },
+    { 0x80000000u, 0x0747AE14u, 0x00000011u },
+    { 0x80000000u, 0x7FFFFFFFu, 0x00000001u },
+    { 0x80000000u, 0x80000000u, 0x00000001u },
+    { 0x80000000u, 0xFFFFFFFDu, 0x00000000u },
+    { 0x80000000u, 0xFFFFFFFEu, 0x00000000u },
+    { 0x80000000u, 0xFFFFFFFFu, 0x00000000u },
+    { 0xFFFFFFFDu, 0x00000001u, 0xFFFFFFFDu },
+    { 0xFFFFFFFDu, 0x00000002u, 0x7FFFFFFEu },
+    { 0xFFFFFFFDu, 0x00000003u, 0x55555554u },
+    { 0xFFFFFFFDu, 0x00000010u, 0x0FFFFFFFu },
+    { 0xFFFFFFFDu, 0x078644FAu, 0x00000022u },
+    { 0xFFFFFFFDu, 0x0747AE14u, 0x00000023u },
+    { 0xFFFFFFFDu, 0x7FFFFFFFu, 0x00000001u },
+    { 0xFFFFFFFDu, 0x80000000u, 0x00000001u },
+    { 0xFFFFFFFDu, 0xFFFFFFFDu, 0x00000001u },
+    { 0xFFFFFFFDu, 0xFFFFFFFEu, 0x00000000u },
+    { 0xFFFFFFFDu, 0xFFFFFFFFu, 0x00000000u },
+    { 0xFFFFFFFEu, 0x00000001u, 0xFFFFFFFEu },
+    { 0xFFFFFFFEu, 0x00000002u, 0x7FFFFFFFu },
+    { 0xFFFFFFFEu, 0x00000003u, 0x55555554u },
+    { 0xFFFFFFFEu, 0x00000010u, 0x0FFFFFFFu },
+    { 0xFFFFFFFEu, 0x078644FAu, 0x00000022u },
+    { 0xFFFFFFFEu, 0x0747AE14u, 0x00000023u },
+    { 0xFFFFFFFEu, 0x7FFFFFFFu, 0x00000002u },
+    { 0xFFFFFFFEu, 0x80000000u, 0x00000001u },
+    { 0xFFFFFFFEu, 0xFFFFFFFDu, 0x00000001u },
+    { 0xFFFFFFFEu, 0xFFFFFFFEu, 0x00000001u },
+    { 0xFFFFFFFEu, 0xFFFFFFFFu, 0x00000000u },
+    { 0xFFFFFFFFu, 0x00000001u, 0xFFFFFFFFu },
+    { 0xFFFFFFFFu, 0x00000002u, 0x7FFFFFFFu },
+    { 0xFFFFFFFFu, 0x00000003u, 0x55555555u },
+    { 0xFFFFFFFFu, 0x00000010u, 0x0FFFFFFFu },
+    { 0xFFFFFFFFu, 0x078644FAu, 0x00000022u },
+    { 0xFFFFFFFFu, 0x0747AE14u, 0x00000023u },
+    { 0xFFFFFFFFu, 0x7FFFFFFFu, 0x00000002u },
+    { 0xFFFFFFFFu, 0x80000000u, 0x00000001u },
+    { 0xFFFFFFFFu, 0xFFFFFFFDu, 0x00000001u },
+    { 0xFFFFFFFFu, 0xFFFFFFFEu, 0x00000001u },
+    { 0xFFFFFFFFu, 0xFFFFFFFFu, 0x00000001u },
+};
+
+#define UDIV_CRT_ROWS ((uint32_t)(sizeof(udiv_crt_vectors) / sizeof(udiv_crt_vectors[0])))
+
+#endif /* TESTS_LIB_UDIV_VECTORS_COMPILER_RT_H */

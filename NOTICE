@@ -1,0 +1,17 @@
+softes664
+Copyright 2026 Konstantin Tarandevich
+
+The name "softes664" is not licensed under the Apache License, Version 2.0.
+As section 6 of the licence says, it grants no permission to use the name,
+except as required for reasonable and customary use in describing the origin of
+the work and reproducing the content of this NOTICE file.
+
+The directory tests/unity/ holds Unity (ThrowTheSwitch.org), a unit test
+framework for C, unchanged. It is licensed under the MIT licence; see
+tests/unity/LICENSE.txt.
+
+The file tests/lib/udiv_vectors_compiler_rt.h holds test vectors copied from
+LLVM compiler-rt, licensed under the Apache License v2.0 with LLVM Exceptions;
+its own header names the source and the licence. The text of the LLVM
+Exceptions is in tests/lib/LICENSE-LLVM-exception.txt, the Apache License v2.0
+in LICENSE.

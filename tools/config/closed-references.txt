@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Konstantin Tarandevich
+# SPDX-License-Identifier: Apache-2.0
+# softes664: ARINC 664 Part 7 End System
+# References a public file must not hold: documents a reader of the public copy cannot open, and the history of
+# the development. A comment says the reason itself, in words.
+#
+# One extended regular expression per line, case-sensitive, for grep -E and for Python re alike; '#' at the start
+# of a line makes a comment, an empty line is skipped. By hand:
+#   grep -vE '^(#|$)' tools/config/closed-references.txt | grep -rnE -f - core lib bsp configs
+#
+# Allowed, and matched by no pattern: requirement IDs (HLR-, LLR-, TOR-), ARINC 664 P7, RFCs, MISRA rules, the
+# reference manual, errata (ERR, IMX6DQCE) and data sheets of the hardware.
+
+# Numbered documents, standards with their rules, problem reports, deviations
+(^|[^A-Za-z0-9_-])(ADR|AN|CS|DEV|PR|PY|RQS|RST|SCS|SPS|TVP|VP)-[0-9A-Z]
+Software Code Standard
+
+# Cases of the test procedures, findings of code reviews, records of runs
+(^|[^A-Za-z0-9_-])(B|BT|LC|T|X)-[0-9]
+(^|[^A-Za-z0-9_-])[A-OQ-Z][0-9]-[0-9]
+(^|[^A-Za-z0-9_])[Rr]ecord [0-9]+\.[0-9]
+
+# The repository of the certification documents, its folders and files
+softes664-cert
+(^|[^A-Za-z0-9_])cert([^A-Za-z0-9_]|$)
+(^|[^A-Za-z0-9_/])(adr|analysis|bench|plans|requirements|research|reviews|standards|verification)/[A-Za-z0-9_/-]+\.(md|sdoc|txt)
+[a-z]\.sdoc
+
+# Decisions, reviews, plans and milestones ("copyright owner" is the text of the licence)
+(^|[^ ]|[^t] )[Oo]wner([^s]|$)
+(^|[^A-Za-z])([Cc]ode|[Cc]odex|[Cc]hange|config|[Ii]mplementation|[Ii]nterface|[Mm]ain|[Pp]lan) review
+[Rr]eview (phase|round|[A-Za-z]?[0-9])
+(^|[^A-Za-z])part [0-9][a-z]? review
+(^|[^A-Za-z])[Dd]ecisions? [A-Z]?[0-9]
+(^|[^A-Za-z])([Bb]y|of|[Uu]ntil|before) the [A-Za-z0-9]+ plan([^A-Za-z]|$)
+(^|[^A-Za-z])(BSP|[Cc]ode|[Cc]ore|[Ff]ix|[Pp]ublication|P2020|RX|TX) plan([^A-Za-z]|$)
+(^|[^A-Za-z])[Pp]lan ([A-Z]?[0-9]|Task|[a-z]+-[a-z0-9])
+docs/plans/[0-9a-z]
+(^|[^A-Za-z])Task [0-9]
+(^|[^A-Za-z0-9_-])M[0-9]([^A-Za-z0-9_]|$)
+[Mm]ilestone|[Oo]pen question|[Pp]roject order
+([Mm]easured|[Aa]mendment|[Dd]ecided|[Rr]eview),? 20[0-9][0-9]-[0-9][0-9]

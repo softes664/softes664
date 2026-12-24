@@ -1,0 +1,182 @@
+# SPDX-FileCopyrightText: 2026 Konstantin Tarandevich
+# SPDX-License-Identifier: Apache-2.0
+# softes664: ARINC 664 Part 7 End System
+# The public part of this repository: what the public copy holds, and nothing else.
+#
+# One entry per line; '#' starts a comment line. An entry ending in '/' opens that whole folder,
+# recursively. Any other entry names one file, at the root or below it. Everything not listed is
+# closed, so a new file stays closed until a commit lists it here.
+# Public is what a reader needs to follow the End System from the source to a tested image: the
+# airborne source, the build, the host tests with Unity, the generator of the test tables, the
+# checks that run without private files, the images hello, enet_probe and tx_example, README with its
+# picture, CONTRIBUTING, LICENSE, NOTICE, VERSION. Folder entries only for folders whose every file is
+# public (bsp/, configs/, core/, lib/); apps/, tests/ and tools/ file by file. What serves the runs on the
+# test bench stays private (the other bench images and their tests, board test scripts, capture
+# analyzers, run results), so do the trace check, which reads the private requirements, and the
+# object code checks.
+# tools/check/public_check/public_check.py (make public-check) scans exactly the files this list
+# opens and refuses an entry that is not tracked, a duplicate, an entry inside a folder entry, one
+# that is not a canonical relative path, and any entry that is or opens a private path (docs/plans/,
+# .claude/, local/, the CLAUDE.md file and its local variant).
+
+# Airborne source and build configuration (folders, every file public)
+bsp/
+configs/
+core/
+lib/
+
+# Images (the simple ones only)
+apps/enet_probe/main.c
+apps/hello/main.c
+apps/tx_example/main.c
+
+# Host tests (Unity C tests, their fakes, the table cross-check program)
+tests/bsp/fake/cp15_host.h
+tests/bsp/fake/fake_regs.c
+tests/bsp/fake/regs.h
+tests/bsp/test_board_binding.c
+tests/bsp/test_board_storage.c
+tests/bsp/test_bsp_stack.c
+tests/bsp/test_bsp_stop.c
+tests/bsp/test_cache_calc.c
+tests/bsp/test_clock_calc.c
+tests/bsp/test_console.c
+tests/bsp/test_enet.c
+tests/bsp/test_enet_ring.c
+tests/bsp/test_gic_calc.c
+tests/bsp/test_irq.c
+tests/bsp/test_ksz9021.c
+tests/bsp/test_mdio_frame.c
+tests/bsp/test_mmu_table.c
+tests/bsp/test_netif_1port_enet.c
+tests/bsp/test_uart.c
+tests/bsp/test_uart_calc.c
+tests/bsp/test_wdog.c
+tests/bsp/test_wdog_calc.c
+tests/core/es_table_cross.c
+tests/core/fake/fake_board.c
+tests/core/fake/fake_board.h
+tests/core/fake/fake_config.c
+tests/core/fake/fake_config.h
+tests/core/fake/fake_netif.c
+tests/core/fake/fake_netif.h
+tests/core/fake/fake_storage.c
+tests/core/fake/fake_storage.h
+tests/core/fake/frames_ref.h
+tests/core/fake/netif_model.c
+tests/core/fake/netif_model.h
+tests/core/fake/single_step.c
+tests/core/fake/single_step.h
+tests/core/fake/storage_check.h
+tests/core/fake/storage_fit.h
+tests/core/test_es_accident.c
+tests/core/test_es_byteorder.c
+tests/core/test_es_config.c
+tests/core/test_es_config_dups.c
+tests/core/test_es_crc32.c
+tests/core/test_es_live.c
+tests/core/test_es_main.c
+tests/core/test_es_sched.c
+tests/core/test_es_start.c
+tests/core/test_es_tx.c
+tests/core/test_es_tx_core.c
+tests/core/test_es_txport.c
+tests/core/test_fake_storage.c
+tests/lib/LICENSE-LLVM-exception.txt
+tests/lib/es_logo.txt
+tests/lib/test_count64.c
+tests/lib/test_es_logo.c
+tests/lib/test_es_version.c
+tests/lib/test_udiv.c
+tests/lib/udiv_vectors_compiler_rt.h
+tests/lib/version_file.h
+tests/limits/ccn10.c
+tests/limits/ccn11.c
+tests/limits/comment20.c
+tests/limits/comment21.c
+tests/limits/exception_file_comment.c
+tests/limits/exception_other_topic.c
+tests/limits/forgive_bare.c
+tests/limits/forgive_indented.c
+tests/limits/forgive_metric.c
+tests/limits/forgive_noreason.c
+tests/limits/forgive_reason.c
+tests/limits/generated.c
+tests/limits/long60.c
+tests/limits/long61.c
+tests/limits/nocomment.c
+tests/limits/params6.c
+tests/limits/splice.c
+tests/unity/LICENSE.txt
+tests/unity/VERSION
+tests/unity/unity.c
+tests/unity/unity.h
+tests/unity/unity_internals.h
+
+# Host tools the public build and checks run, the table generator, and their tests
+tools/check/code_limits/code_limits.sh
+tools/check/code_limits/file_comment_check.awk
+tools/check/code_limits/test_code_limits.sh
+tools/check/include_check/include_check.py
+tools/check/include_check/test_include_check.py
+tools/check/misra_check/misra_check.sh
+tools/check/misra_check/test_misra_check.py
+tools/check/public_check/public_check.py
+tools/check/public_check/public_check_closed.py
+tools/check/public_check/public_check_findings.py
+tools/check/public_check/public_check_gitleaks.py
+tools/check/public_check/public_check_patterns.py
+tools/check/public_check/public_check_scan.py
+tools/check/public_check/public_check_tree.py
+tools/check/public_check/test_public_check.py
+tools/check/public_check/test_public_check_base.py
+tools/check/public_check/test_public_check_closed.py
+tools/check/public_check/test_public_check_gitleaks.py
+tools/check/public_check/test_public_check_licence.py
+tools/check/public_check/test_public_check_scan.py
+tools/check/public_check/test_public_check_tree.py
+tools/check/source_layout/source_layout.sh
+tools/check/source_layout/test_source_layout.sh
+tools/config/closed-references.txt
+tools/config/leak-patterns.txt
+tools/tables/es_table_cross/es_table_cross.py
+tools/tables/es_table_cross/es_table_cross_judge.py
+tools/tables/es_table_cross/test_es_table_cross.py
+tools/tables/es_table_cross/test_es_table_cross_driver.py
+tools/tables/es_table_cross/test_es_table_cross_judge.py
+tools/tables/es_table_cross/test_es_table_cross_target.py
+tools/tables/es_table_testdata/es_table_bad.py
+tools/tables/es_table_testdata/es_table_example.py
+tools/tables/es_table_testdata/es_table_example_build.py
+tools/tables/es_table_testdata/es_table_format.py
+tools/tables/es_table_testdata/es_table_good.py
+tools/tables/es_table_testdata/es_table_max.py
+tools/tables/es_table_testdata/es_table_rules.py
+tools/tables/es_table_testdata/es_table_sets.py
+tools/tables/es_table_testdata/es_table_target.py
+tools/tables/es_table_testdata/es_table_testdata.py
+tools/tables/es_table_testdata/es_table_tx.py
+tools/tables/es_table_testdata/test_es_table_testdata.py
+tools/tables/es_table_testdata/test_es_table_testdata_bad.py
+tools/tables/es_table_testdata/test_es_table_testdata_common.py
+tools/tables/es_table_testdata/test_es_table_testdata_example.py
+tools/tables/es_table_testdata/test_es_table_testdata_format.py
+tools/tables/es_table_testdata/test_es_table_testdata_max.py
+tools/tables/es_table_testdata/test_es_table_testdata_restated.py
+tools/tables/es_table_testdata/test_es_table_testdata_rules.py
+tools/tables/es_table_testdata/test_es_table_testdata_schedule.py
+tools/tables/es_table_testdata/test_es_table_testdata_tx.py
+
+# Picture of README.md
+.github/readme/example.png
+
+# Root files
+.gitignore
+CONTRIBUTING.md
+LICENSE
+Makefile
+NOTICE
+README.md
+VERSION
+misra-suppressions.txt
+public-paths.txt

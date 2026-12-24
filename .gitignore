@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Konstantin Tarandevich
+# SPDX-License-Identifier: Apache-2.0
+# softes664: ARINC 664 Part 7 End System
+build/
+*.o
+*.elf
+*.bin
+*.map
+*.gcda
+*.gcno
+*.pcap
+.DS_Store
+
+# local Claude settings file
+/CLAUDE.*.md
+# private local files: closed patterns of the public check (local/public-closed.txt)
+/local/
+__pycache__/
+.claude/worktrees/
