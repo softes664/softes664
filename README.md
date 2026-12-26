@@ -39,9 +39,11 @@ Version 0.1.0 is the transmit part of an End System. Not there yet:
 ## What you need
 
 - a SABRE Lite board (NXP i.MX6Q) with its power supply;
-- a PC (x86-64) with Linux; the commands are for Debian and Ubuntu;
+- a PC (x86-64) with Linux; the commands are for Debian and Ubuntu. To record the frames it needs
+  Linux 6.12 or later (`uname -r` shows the version);
 - in the PC a network card that stamps every received frame with its own clock. I checked Intel I210,
-  I340 and I350: they work. Without such a card the example runs, but you cannot check its times;
+  I340 and I350: they work, and the capture agent of step 5 records with these three only. Without
+  such a card the example runs, but you cannot record its frames;
 - an Ethernet cable;
 - a USB to RS-232 adapter and a null-modem cable with two female plugs, for the serial console.
 
@@ -120,8 +122,8 @@ softes664-scope capture --host unix:///run/softes664-scope/agent.sock \
 ```
 
 The last line begins with `wrote` and names the file. Open it with `softes664-scope view FILE`: it shows
-each frame beside its time in the table. The first second or two of the five hold no frames: the agent
-sets the speed of the port, and the link has to come up again.
+each frame beside its time in the table. The recording begins about 2.5 seconds after the command: the
+agent sets the speed of the port and waits until the link is up again.
 
 **Change it.** The virtual links and the times are in
 `tools/tables/es_table_testdata/es_table_example.py`, the messages in `apps/tx_example/main.c`. After a
